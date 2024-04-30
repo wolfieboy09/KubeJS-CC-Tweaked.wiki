@@ -80,6 +80,14 @@ function getRotorHolder (turbineMachine) {
     return null
 }
 
+function toInt (param) {
+    if (param == null) return null
+    if (param instanceof Double && Math.floor(param) === param)
+        return Integer.valueOf(param.intValue())
+    else
+        throw new Error("The param value '" + param + "' must be a valid integer")
+}
+
 ComputerCraftEvents.peripheral(event => {
     // Example use of the registerPeripheral method by
     // providing a regex pattern to match GTCEu wires & cables
