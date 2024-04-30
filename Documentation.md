@@ -16,7 +16,7 @@ Welcome to the KubeJS-CC-1.20.1 wiki! Here is where everything is
 
 Both of those Event functions return a Peripheral (see next section below).
 
-## Peripheral (PeripheralJS) functions:
+## Peripheral (PeripheralJS) functions
 - `method(name, methodFunction)`
 - `mainThreadMethod(name, methodFunction)`
 
