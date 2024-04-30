@@ -4,7 +4,7 @@ Welcome to the KubeJS-CC-1.20.1 wiki! Here is where everything is
 > `ComputerCraftEvents.peripheral(function (event) {})` has to be put inside a KubeJS startup script.
 
 
-__Event (PeripheralRegisterEvent) functions:__
+## Event (PeripheralRegisterEvent) functions
 
 - `event.registerPeripheral(type, blockStateMatcher)`<br>
 `type: string` The peripheral type name of your choice<br>
@@ -16,7 +16,7 @@ __Event (PeripheralRegisterEvent) functions:__
 
 Both of those Event functions return a Peripheral (see next section below).
 
-__Peripheral (PeripheralJS) functions:__
+## Peripheral (PeripheralJS) functions:
 - `method(name, methodFunction)`
 - `mainThreadMethod(name, methodFunction)`
 
