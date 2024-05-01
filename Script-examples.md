@@ -52,6 +52,10 @@ Example of methods you could add to **Gregtech Modern (GTCEu) machines**:
 // priority: 0
 // The following code was last updated: May 1st 2024
 
+const Double = Java.loadClass("java.lang.Double")
+const Integer = Java.loadClass("java.lang.Integer")
+const Optional = Java.loadClass("java.util.Optional")
+
 const GTCapabilityHelper = Java.loadClass("com.gregtechceu.gtceu.api.capability.GTCapabilityHelper")
 const IntCircuitBehaviour = Java.loadClass("com.gregtechceu.gtceu.common.item.IntCircuitBehaviour")
 const LargeTurbineMachine = Java.loadClass("com.gregtechceu.gtceu.common.machine.multiblock.generator.LargeTurbineMachine")
@@ -86,6 +90,10 @@ function toInt (param) {
         return Integer.valueOf(param.intValue())
     else
         throw new Error("The param value '" + param + "' must be a valid integer")
+}
+
+function opt (param) {
+    return Optional.ofNullable(nullifyUndefined(param))
 }
 
 ComputerCraftEvents.peripheral(event => {
