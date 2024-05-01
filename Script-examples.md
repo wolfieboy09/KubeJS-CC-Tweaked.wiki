@@ -50,7 +50,7 @@ Example of methods you could add to **Gregtech Modern (GTCEu) machines**:
 
 ```js
 // priority: 0
-// The following code was last updated: April 30th 2024
+// The following code was last updated: May 1st 2024
 
 const GTCapabilityHelper = Java.loadClass("com.gregtechceu.gtceu.api.capability.GTCapabilityHelper")
 const IntCircuitBehaviour = Java.loadClass("com.gregtechceu.gtceu.common.item.IntCircuitBehaviour")
@@ -173,8 +173,6 @@ ComputerCraftEvents.peripheral(event => {
     // This one is the most complex one, it allows to manage
     // a large turbine (steam/gas/plasma) and get information
     // about its rotor power/durability/efficiency/speed.
-    // Coming soon: a method allowing to replace the Rotor remotely
-    // from another peripheral inventory.
     event.registerComplexPeripheral("gt_turbine_rotor", metaMachineWrapper((machine) => {
         return !!machine && (machine instanceof LargeTurbineMachine)
     }))
@@ -214,6 +212,50 @@ ComputerCraftEvents.peripheral(event => {
         .mainThreadMethod("getMaxRotorSpeed", metaMachineWrapper((machine) => {
             const rotor = getRotorHolder(machine)
             return rotor && rotor.getMaxRotorHolderSpeed()
+        }))
+         /**
+         * In order to use the three following methods, you'll need to declare those
+         * variables in the top-level of your script (that's the very first lines):
+         * const InventoryMethodsClass = Java.loadClass("dan200.computercraft.shared.peripheral.generic.methods.InventoryMethods")
+         * const InventoryMethods = new InventoryMethodsClass()
+         */
+        .mainThreadMethod("insertRotor", metaMachineWrapper((machine, block, dir, args, computer) => {
+            if (args.length < 2)
+                throw new Error("insertRotor(fromInvPeriphName, fromSlot)\n" +
+                    "If you use a modem network, the inventory peripheral must be connected on that network.")
+            
+            const rotor = getRotorHolder(machine)
+            if (rotor) {
+                const invHandler = rotor.holder.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().get()
+                InventoryMethods.pullItems.apply(InventoryMethods, [invHandler, computer, args[0], toInt(args[1]), opt(toInt(1)), opt(toInt(1))])
+
+                return 1
+            }
+        }))
+        .mainThreadMethod("extractRotor", metaMachineWrapper((machine, block, dir, args, computer) => {
+            if (args.length < 1)
+                throw new Error("extractRotor(toInvPeriphName[, toSlot])\n" +
+                    "If you use a modem network, the inventory peripheral must be connected on that network.\n" +
+                    "The inventory peripheral must have one free slot to put the current rotor.")
+            
+            const rotor = getRotorHolder(machine)
+            if (rotor) {
+                const invHandler = rotor.holder.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().get()
+                return InventoryMethods.pushItems.apply(InventoryMethods, [invHandler, computer, args[0], toInt(1), opt(toInt(1)), opt(toInt(args[1]))])
+            }
+        }))
+        .mainThreadMethod("hotswapRotor", metaMachineWrapper((machine, block, dir, args, computer) => {
+            if (args.length < 2)
+                throw new Error("hotswapRotor(fromInvPeriphName, fromSlot)\n" +
+                    "If you use a modem network, the inventory peripheral must be connected on that network.\n" +
+                    "The inventory peripheral must have one free slot to put the current rotor during the swap.")
+
+            const rotor = getRotorHolder(machine)
+            if (rotor) {
+                const invHandler = rotor.holder.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().get()
+                InventoryMethods.pushItems.apply(InventoryMethods, [invHandler, computer, args[0], toInt(1), opt(toInt(1)), opt(null)])
+                return InventoryMethods.pullItems.apply(InventoryMethods, [invHandler, computer, args[0], toInt(args[1]), opt(toInt(1)), opt(toInt(1))])
+            }
         }))
 })
 ```
