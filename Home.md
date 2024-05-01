@@ -15,5 +15,5 @@ The Docs are [here](https://github.com/wolfieboy09/KubeJS-CC-1.20.1/wiki/Documen
 # Script Examples
 The examples are [here](https://github.com/wolfieboy09/KubeJS-CC-1.20.1/wiki/Script-examples)
 
-# Issues and Things
-Issues and things are [here](https://github.com/wolfieboy09/KubeJS-CC-1.20.1/wiki/Issues-and-things)
+# Issues and Tips
+Issues and tips are [here](https://github.com/wolfieboy09/KubeJS-CC-1.20.1/wiki/Issues-and-tips)
