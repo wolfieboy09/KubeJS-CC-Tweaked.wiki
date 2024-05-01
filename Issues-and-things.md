@@ -2,7 +2,7 @@
 Don't restart your game/server! You can reload your changes by executing in order:
 - /kubejs reload startup_scripts
 - /reload
-- Restart the turtle/computer. If your peripheral is connected via a wired modem, disconnect & reconnect it by right-clicking twice on the modem.
+- If you use a wired modem _(which we recommend)_, just disconnect/reconnect the peripheral modem by right-clicking twice on it. If your peripheral is connected to a computer/turtle without a wired modem, you need to restart them.
 - Enjoy seeing your new changes!
 
 ## Code/syntax issues may not appear inside the game
