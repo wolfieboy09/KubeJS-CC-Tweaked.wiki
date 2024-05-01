@@ -1,5 +1,8 @@
 Welcome to the KubeJS-CC-1.20.1 wiki!
 
+> [!NOTE]
+> Available on both [Curseforge](https://www.curseforge.com/minecraft/mc-mods/kubejs-cc) and [Modrinth](https://modrinth.com/mod/kubejs+cc-tweaked)
+
 > [!WARNING]
 > KubeJS + CC: Tweaked is for **Forge 1.20.1** and is **not** avalable for Fabric!
 
