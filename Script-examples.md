@@ -50,7 +50,7 @@ Example of methods you could add to **Gregtech Modern (GTCEu) machines**:
 
 ```js
 // priority: 0
-// The following code was last updated: May 1st 2024
+// The following code was last updated: May 3rd 2024
 
 const Double = Java.loadClass("java.lang.Double")
 const Integer = Java.loadClass("java.lang.Integer")
@@ -91,7 +91,9 @@ function toInt (param) {
     else
         throw new Error("The param value '" + param + "' must be a valid integer")
 }
-
+function nullifyUndefined (param) {
+    return param === undefined ? null : param
+}
 function opt (param) {
     return Optional.ofNullable(nullifyUndefined(param))
 }
