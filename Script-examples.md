@@ -46,34 +46,34 @@ ComputerCraftEvents.peripheral(event => {
 If you're a server owner, you may want to limit the number of times a method is called per second on the same peripheral.
 ```js
 const lastThrottleCleanup = Date.now()
-    const throttleMap = {}
-    function getPosStr (block) {
-        return block.level.dimension.toString() + "@" + block.pos.toString()
-    }
+const throttleMap = {}
+function getPosStr (block) {
+    return block.level.dimension.toString() + "@" + block.pos.toString()
+}
 
-    function cleanupThrottle () {
-        const now = Date.now()
-        Object.entries(throttleMap).forEach((blockPosStr, expirationTime) => {
-            if (now >= expirationTime) {
-                delete throttleMap[blockPosStr]
-            }
-        })
-    }
-
-    function throttleCheck (block, identifier, ms) {
-        const now = Date.now()
-        const posStr = getPosStr(block) + '@' + identifier
-        const throttle = throttleMap[posStr]
-
-        if (throttle && throttle > now) throw new Error("This method is throttled to " + ms + "ms between each call.")
-        
-        throttleMap[posStr] = now + ms
-
-        if (lastThrottleCleanup + 60000 < now) {
-            lastThrottleCleanup = now
-            cleanupThrottle()
+function cleanupThrottle () {
+    const now = Date.now()
+    Object.entries(throttleMap).forEach((blockPosStr, expirationTime) => {
+        if (now >= expirationTime) {
+            delete throttleMap[blockPosStr]
         }
+    })
+}
+
+function throttleCheck (block, identifier, ms) {
+    const now = Date.now()
+    const posStr = getPosStr(block) + '@' + identifier
+    const throttle = throttleMap[posStr]
+
+    if (throttle && throttle > now) throw new Error("This method is throttled to " + ms + "ms between each call.")
+    
+    throttleMap[posStr] = now + ms
+
+    if (lastThrottleCleanup + 60000 < now) {
+        lastThrottleCleanup = now
+        cleanupThrottle()
     }
+}
 ```
 To use it, you just need to put this call at the beggining of your method implementation:
 ```js
