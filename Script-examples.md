@@ -44,7 +44,10 @@ ComputerCraftEvents.peripheral(event => {
 
 ## Pollution of the Realms (aka Pother)
 Example of methods you could add to **Pother Filter Frames**:
+> [!WARNING]
+> Keep in mind that those functions can take a lot of resources if they are called too frequently. You may want to implement a throttler if you run a public server. And/or decrease the radius formula.
 ```js
+// The following code was last updated: May (the) 4th (be with you) 2024
 ComputerCraftEvents.peripheral(event => {
     const WorldData = Java.tryLoadClass("com.endertech.minecraft.mods.adpother.pollution.WorldData")
     const WorldBounds = Java.tryLoadClass("com.endertech.minecraft.forge.world.WorldBounds")
