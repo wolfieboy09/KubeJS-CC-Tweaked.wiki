@@ -50,9 +50,6 @@ Example of methods you could add to **Pother Filter Frames**:
 // The following code was last updated: May (the) 4th (be with you) 2024
 ComputerCraftEvents.peripheral(event => {
     const WorldData = Java.tryLoadClass("com.endertech.minecraft.mods.adpother.pollution.WorldData")
-    const WorldBounds = Java.tryLoadClass("com.endertech.minecraft.forge.world.WorldBounds")
-    const Pollutant = Java.tryLoadClass("com.endertech.minecraft.mods.adpother.blocks.Pollutant")
-
     const filterMaterials = ['iron', 'gold', 'diamond']
 
     event.registerPeripheral("pother_filter", /^adpother:(iron|gold|diamond)_filter_frame$/)
@@ -84,43 +81,60 @@ ComputerCraftEvents.peripheral(event => {
         // Returns the amount of pollution inside the cubic radius around the filter
         // it will NOT count GasEntities (gas moving up or down)
         // block radius = iron(8)[17x17x17] / gold(16)[33x33x33] / diamond(32)[65x65x65]
-        .mainThreadMethod("getNearPollutionCount", block => {
-            const radius = filterMaterials.findIndex(v => block.id.contains(v))
+        // args: radius, yRelativeLevel
+        .mainThreadMethod("getNearPollutionCount", (block, dir, args) => {
+            if (args.length < 2) return "getNearPollutionCount(radius, yRelativeLevel)"
             const amounts = {}
-
-            WorldBounds.from(block.pos, 8 * Math.pow(2, radius)).forEach(pos => {
-                const bs = block.level.getBlockState(pos)
-                const b = bs.getBlock()
-                if (b instanceof Pollutant) {
-                    if (!amounts[b.getSimpleName()]) amounts[b.getSimpleName()] = b.getCarriedPollutionAmount(bs)
-                    else amounts[b.getSimpleName()] += b.getCarriedPollutionAmount(bs)
+            const argRadius = args[0]
+            const y = args[1]
+            const radius = filterMaterials.findIndex(v => block.id.contains(v))
+            const blRadius = Math.min(argRadius, 8 * Math.pow(2, radius))
+            let b, bs, pos
+            for (let i = -blRadius; i <= blRadius; i++) {
+                for (let j = -blRadius; j <= blRadius; j++) {
+                
+                    pos = block.pos.offset(i, y, j)
+                    bs = block.level.getBlockState(pos)
+                    b = bs.getBlock()
+                    if (b && b.getCarriedPollutionAmount) {
+                            if (!amounts[b.getSimpleName()]) amounts[b.getSimpleName()] = b.getCarriedPollutionAmount(bs)
+                            else amounts[b.getSimpleName()] += b.getCarriedPollutionAmount(bs)
+                    }   
                 }
-            })
+            }
 
             return amounts
-
         })
         // Returns the pollution blocks pos inside the cubic radius around the filter
         // it will NOT include GasEntities (gas moving up or down)
-        .mainThreadMethod("getNearPollutionBlocks", block => {
+        // args: radius, yRelativeLevel
+        .mainThreadMethod("getNearPollutionBlocks", (block, dir, args) => {
+            if (args.length < 2) return "getNearPollutionBlocks(radius, yRelativeLevel)"
+            const argRadius = args[0]
+            const y = args[1]
             const radius = filterMaterials.findIndex(v => block.id.contains(v))
+            const blRadius = Math.min(argRadius, 8 * Math.pow(2, radius))
             const list = []
-
-            WorldBounds.from(block.pos, 8 * Math.pow(2, radius)).forEach(pos => {
-                const bs = block.level.getBlockState(pos)
-                const b = bs.getBlock()
-                if (b instanceof Pollutant) {
-                    list.push({
-                        type: b.getSimpleName(),
-                        amount: b.getCarriedPollutionAmount(bs),
-                        pos: {
-                            x: pos.x,
-                            y: pos.y,
-                            z: pos.z
-                        }
-                    })
+            let b, bs, pos
+            for (let i = -blRadius; i <= blRadius; i++) {
+                for (let j = -blRadius; j <= blRadius; j++) {
+                
+                    pos = block.pos.offset(i, y, j)
+                    bs = block.level.getBlockState(pos)
+                    b = bs.getBlock()
+                    if (b && b.getCarriedPollutionAmount) {
+                        list.push({
+                            type: b.getSimpleName(),
+                            amount: b.getCarriedPollutionAmount(bs),
+                            pos: {
+                                x: pos.x,
+                                y: pos.y,
+                                z: pos.z
+                            }
+                        })
+                    }
                 }
-            })
+            }
 
             return list
         })
