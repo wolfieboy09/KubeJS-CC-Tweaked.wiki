@@ -42,6 +42,89 @@ ComputerCraftEvents.peripheral(event => {
 })
 ```
 
+## Pollution of the Realms (aka Pother)
+Example of methods you could add to **Pother Filter Frames**:
+```js
+ComputerCraftEvents.peripheral(event => {
+    const WorldData = Java.tryLoadClass("com.endertech.minecraft.mods.adpother.pollution.WorldData")
+    const WorldBounds = Java.tryLoadClass("com.endertech.minecraft.forge.world.WorldBounds")
+    const Pollutant = Java.tryLoadClass("com.endertech.minecraft.mods.adpother.blocks.Pollutant")
+
+    const filterMaterials = ['iron', 'gold', 'diamond']
+
+    event.registerPeripheral("pother_filter", /^adpother:(iron|gold|diamond)_filter_frame$/)
+        // Returns the amount of pollution that has an impact on the chunk pollution level
+        // meaning: it will only count pollution that have reached cloud altitude
+        // chunk radius = iron[3x3] / gold[5x5] / diamond[7x7]
+        .mainThreadMethod("getCloudPollutionCount", block => {
+            const radius = filterMaterials.findIndex(v => block.id.contains(v)) + 1
+            let pol, polRes;
+            const amounts = {}
+
+            for (let i = -radius; i <= radius; i++) {
+                for (let j = -radius; j <= radius; j++) {
+                    pol = WorldData.getChunkPollution(block.level, block.pos.offset(i * 16, 0, j * 16))
+                    pol.recalculate(block.level)
+                    polRes = pol.getInfos()
+                    
+                    for (let polInfo of polRes.toList()) {
+                        let polName = polInfo.getPollutant().getSimpleName()
+                        if (!amounts[polName]) amounts[polName] = polInfo.getQuantity()
+                        else amounts[polName] += polInfo.getQuantity()
+                        //console.info(pol.getPollutant().toString() + ": "+pol.getQuantity())
+                    }
+
+                }
+            }
+            return amounts
+        })
+        // Returns the amount of pollution inside the cubic radius around the filter
+        // it will NOT count GasEntities (gas moving up or down)
+        // block radius = iron(8)[17x17x17] / gold(16)[33x33x33] / diamond(32)[65x65x65]
+        .mainThreadMethod("getNearPollutionCount", block => {
+            const radius = filterMaterials.findIndex(v => block.id.contains(v))
+            const amounts = {}
+
+            WorldBounds.from(block.pos, 8 * Math.pow(2, radius)).forEach(pos => {
+                const bs = block.level.getBlockState(pos)
+                const b = bs.getBlock()
+                if (b instanceof Pollutant) {
+                    if (!amounts[b.getSimpleName()]) amounts[b.getSimpleName()] = b.getCarriedPollutionAmount(bs)
+                    else amounts[b.getSimpleName()] += b.getCarriedPollutionAmount(bs)
+                }
+            })
+
+            return amounts
+
+        })
+        // Returns the pollution blocks pos inside the cubic radius around the filter
+        // it will NOT include GasEntities (gas moving up or down)
+        .mainThreadMethod("getNearPollutionBlocks", block => {
+            const radius = filterMaterials.findIndex(v => block.id.contains(v))
+            const list = []
+
+            WorldBounds.from(block.pos, 8 * Math.pow(2, radius)).forEach(pos => {
+                const bs = block.level.getBlockState(pos)
+                const b = bs.getBlock()
+                if (b instanceof Pollutant) {
+                    list.push({
+                        type: b.getSimpleName(),
+                        amount: b.getCarriedPollutionAmount(bs),
+                        pos: {
+                            x: pos.x,
+                            y: pos.y,
+                            z: pos.z
+                        }
+                    })
+                }
+            })
+
+            return list
+        })
+})
+```
+
+
 ## GregTech Modern (GTCEu)
 Example of methods you could add to **Gregtech Modern (GTCEu) machines**:
 
