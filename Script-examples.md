@@ -105,7 +105,6 @@ ComputerCraftEvents.peripheral(event => {
             for (let i = -radius; i <= radius; i++) {
                 for (let j = -radius; j <= radius; j++) {
                     pol = WorldData.getChunkPollution(block.level, block.pos.offset(i * 16, 0, j * 16))
-                    pol.recalculate(block.level)
                     polRes = pol.getInfos()
                     
                     for (let polInfo of polRes.toList()) {
