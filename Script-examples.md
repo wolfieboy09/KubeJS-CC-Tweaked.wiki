@@ -42,6 +42,36 @@ ComputerCraftEvents.peripheral(event => {
 })
 ```
 
+## Restrict methods to Command Computers
+If you're a modpack creator, you may want to rely on Command Computers without allowing your players to call custom methods:
+```js
+const ServerContext = Java.loadClass("dan200.computercraft.shared.computer.core.ServerContext")
+
+function isCommandComputer (icomputer) {
+    const computerId = icomputer.getID()
+    const context = ServerContext.get(Utils.getServer())
+    const computer = context.registry().getComputers().toArray().find(c => c.getID() === computerId)
+
+    if (!computer) return false
+
+    return computer.getFamily().toString() === "COMMAND"
+}
+
+ComputerCraftEvents.peripheral(event => {
+    event.registerPeripheral("commandcomputer:furnace", "minecraft:furnace")
+        .mainThreadMethod("setBurnTime", (block, dir, args, computer) => {
+            if (args.length < 1) throw new Error("setBurnTime(burnTime)")
+            if (!isCommandComputer(computer)) throw new Error("This method can only be called by a Command Computer")
+
+            const burnTime = toInt(args[0])
+            let data = block.entityData
+            data.putInt("BurnTime", burnTime)
+            block.setEntityData(data)
+        
+        })
+})
+```
+
 ## Throttling method calls
 If you're a server owner, you may want to limit the number of times a method is called per second on the same peripheral.
 ```js
