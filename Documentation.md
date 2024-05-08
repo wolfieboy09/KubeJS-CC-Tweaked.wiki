@@ -2,7 +2,7 @@ Welcome to the KubeJS + CC: Tweaked wiki! Here is where everything is
 
 > [!TIP]
 > `ComputerCraftEvents.peripheral(function (event) {})` has to be put inside a KubeJS startup script.
-> Also, read [this](https://github.com/wolfieboy09/KubeJS-CC-Tweaked/wiki/Issues-and-Tips#reloading-a-script-after-making-changes)
+> Also, read [this](https://github.com/wolfieboy09/KubeJS-CC-Tweaked/wiki/Issues-and-Tips#reloading-a-script-after-making-changes) **super useful!!**
 
 
 ## PeripheralRegisterEvent functions
