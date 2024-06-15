@@ -4,7 +4,7 @@ Welcome to the KubeJS-CC-1.20.1 wiki!
 > Available on both [Curseforge](https://www.curseforge.com/minecraft/mc-mods/kubejs-cc) and [Modrinth](https://modrinth.com/mod/kubejs+cc-tweaked)
 
 > [!WARNING]
-> KubeJS + CC: Tweaked is for **Forge** and is **not** avalable for Fabric!
+> KubeJS + CC: Tweaked is for **Forge**, and **Fabric** support soon!
 
 > [!IMPORTANT]
 > Scripts must be put inside the `startup_scripts` folder. You can name them, however, you want, as long as their extension is `.js`. People on Windows: beware of ghost `.txt` extensions. You can also see [Issues And Tips](https://github.com/wolfieboy09/KubeJS-CC-Tweaked/wiki/Issues-and-tips#reloading-a-script-after-making-changes) (Please read them because the first one is super useful)
