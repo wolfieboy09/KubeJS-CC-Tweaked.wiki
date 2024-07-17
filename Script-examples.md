@@ -217,7 +217,7 @@ Example of methods you could add to **Gregtech Modern (GTCEu) machines**:
 
 > [!NOTE]
 > You don't need to copy/paste the entire script below; you can just pick which peripherals/methods you want to have. You can also make ones of your own, imagination is the limit, that, and [GTCEu sourcecode](https://github.com/GregTechCEu/GregTech-Modern/tree/1.20.1/src/main/java/com/gregtechceu/gtceu).
-If you want a resource pack that looks "grey," use Birbirl's resource pack: [ComputerCraft: Greg Flavored (CurseForge)](https://www.curseforge.com/minecraft/texture-packs/computercraft-greg-flavored) or [ComputerCraft: Greg Flavored (Modrinth)](https://modrinth.com/resourcepack/computercraft-greg-flavored)
+If you want a resource pack that looks "gregy," use Birbirl's resource pack: [ComputerCraft: Greg Flavored (CurseForge)](https://www.curseforge.com/minecraft/texture-packs/computercraft-greg-flavored) or [ComputerCraft: Greg Flavored (Modrinth)](https://modrinth.com/resourcepack/computercraft-greg-flavored)
 
 ```js
 // priority: 0
